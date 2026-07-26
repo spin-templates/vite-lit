@@ -1,0 +1,61 @@
+name = "vite-lit"
+description = "Vite + Lit starter with HMR and TypeScript support"
+type = "web"
+language = "javascript"
+repository = "https://github.com/spin-templates/vite-lit"
+tags = ["vite", "lit", "web", "typescript", "javascript"]
+
+[params]
+variant = { type = "select", prompt = "Which language variant?", options = [
+  "javascript",
+  "typescript",
+], default = "typescript" }
+package_manager = { type = "select", prompt = "Which package manager?", options = [
+  "npm",
+  "yarn",
+  "pnpm",
+  "bun",
+], default = "npm" }
+use_docker = { type = "bool", prompt = "Include Docker support?", default = false }
+description = { type = "textarea", prompt = "What is your project description?", default = "" }
+
+[author]
+name = "Samouly"
+email = "alasamouly@gmail.com"
+url = "https://github.com/spin-templates/vite-lit"
+
+[[include]]
+path = "tsconfig.json"
+if = "{{ eq .variant \"typescript\" }}"
+
+[[include]]
+path = "src/my-element.ts"
+if = "{{ eq .variant \"typescript\" }}"
+
+[[include]]
+path = "src/my-element.js"
+if = "{{ eq .variant \"javascript\" }}"
+
+[[include]]
+path = "vite.config.ts"
+if = "{{ eq .variant \"typescript\" }}"
+
+[[include]]
+path = "vite.config.js"
+if = "{{ eq .variant \"javascript\" }}"
+
+[[include]]
+path = "Dockerfile"
+if = "{{ .use_docker }}"
+
+[[include]]
+path = ".dockerignore"
+if = "{{ .use_docker }}"
+
+[[post]]
+run = "git init && git add -A && git commit -m \"Initial commit - Spin\""
+
+[[post]]
+run = "{{ .package_manager }} install"
+
+exclude = ["node_modules/**", ".git/**", "dist/**"]
