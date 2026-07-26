@@ -32,3 +32,5 @@ spin new myapp https://github.com/spin-templates/vite-lit
 
 - `git init && git add -A && git commit -m "Initial commit - Spin"` — initializes git repo
 - `<package_manager> install` — installs project dependencies
+
+License [MIT](./LICENSE)
