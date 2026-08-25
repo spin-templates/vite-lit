@@ -2,6 +2,7 @@ name = "vite-lit"
 description = "Vite + Lit starter with HMR and TypeScript support"
 type = "web"
 language = "javascript"
+license = "MIT"
 repository = "https://github.com/spin-templates/vite-lit"
 tags = ["vite", "lit", "web", "typescript", "javascript"]
 
@@ -17,7 +18,11 @@ package_manager = { type = "select", prompt = "Which package manager?", options 
   "bun",
 ], default = "npm" }
 use_docker = { type = "bool", prompt = "Include Docker support?", default = false }
-description = { type = "textarea", prompt = "What is your project description?", default = "" }
+git_init = { type = "bool", prompt = "Initialize a git repository?", default = true }
+description = { type = "textarea", prompt = "What is your project description?", default = "A production-ready Lit + Vite starter with fast HMR — nothing to clean up." }
+include_agents_md = { type = "bool", prompt = "Include AGENTS.md with agent instructions?", default = true }
+include_demo = { type = "bool", prompt = "Include the showcase UI?", default = true }
+tailwind = { type = "bool", prompt = "Include Tailwind CSS v4?", default = false }
 
 [author]
 name = "Samouly"
@@ -37,11 +42,11 @@ path = "src/my-element.js"
 if = "{{ eq .variant \"javascript\" }}"
 
 [[include]]
-path = "vite.config.ts"
+path = "vite.config.ts.tmpl"
 if = "{{ eq .variant \"typescript\" }}"
 
 [[include]]
-path = "vite.config.js"
+path = "vite.config.js.tmpl"
 if = "{{ eq .variant \"javascript\" }}"
 
 [[include]]
@@ -52,8 +57,11 @@ if = "{{ .use_docker }}"
 path = ".dockerignore"
 if = "{{ .use_docker }}"
 
+[[include]]
+path = "AGENTS.md"
+if = "{{ .include_agents_md }}"
 [[post]]
-run = "git init && git add -A && git commit -m \"Initial commit - Spin\""
+run = "{{ if .git_init }}git init && git add -A && git commit -m \"Initial commit - Spin\"{{ end }}"
 
 [[post]]
 run = "{{ .package_manager }} install"

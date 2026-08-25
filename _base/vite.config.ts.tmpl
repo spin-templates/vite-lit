@@ -1,0 +1,7 @@
+import { defineConfig } from 'vite'
+{{ if .tailwind }}import tailwindcss from '@tailwindcss/vite'
+{{ end }}
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [{{ if .tailwind }}tailwindcss(){{ end }}],
+})
